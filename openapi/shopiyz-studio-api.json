@@ -7,7 +7,13 @@
   },
   "servers": [
     {
-      "url": "https://superadmin.shopiyz.com/api/studio/v1"
+      "url": "https://{storeDomain}/admin/api/v1/studio",
+      "variables": {
+        "storeDomain": {
+          "default": "magazaniz.example",
+          "description": "Mağazanın kendi alan adı"
+        }
+      }
     }
   ],
   "paths": {
@@ -65,9 +71,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -169,9 +172,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -281,9 +281,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -405,9 +402,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -527,9 +521,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -649,9 +640,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:publish",
@@ -763,9 +751,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:publish",
@@ -875,9 +860,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -995,9 +977,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -1125,9 +1104,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -1237,9 +1213,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -1357,9 +1330,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -1497,9 +1467,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -1625,9 +1592,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -1753,9 +1717,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -1883,9 +1844,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:write",
@@ -2005,9 +1963,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:migrate",
@@ -2127,9 +2082,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:migrate",
@@ -2249,9 +2201,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:migrate",
@@ -2369,9 +2318,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -2527,9 +2473,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -2648,9 +2591,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -2768,9 +2708,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:menus",
@@ -2898,9 +2835,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:menus",
@@ -3068,9 +3002,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -3180,9 +3111,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -3302,9 +3230,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:account",
@@ -3424,9 +3349,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:account",
@@ -3546,9 +3468,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:media",
@@ -3660,9 +3579,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "x-studio-permission": "studio:read",
@@ -3720,122 +3636,6 @@
         }
       }
     },
-    "/tokens": {
-      "get": {
-        "operationId": "listTokens",
-        "parameters": [
-          {
-            "name": "storeId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Cookie istemcisinde zorunlu; Studio anahtarında kimlikten otomatik alınabilir. Farklı değer reddedilir."
-          },
-          {
-            "name": "theme",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Cookie istemcisinde zorunlu; Studio anahtarında kimlikten otomatik alınabilir. Farklı değer reddedilir."
-          },
-          {
-            "name": "installationId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Cookie istemcisinde zorunlu; Studio anahtarında kimlikten otomatik alınabilir. Farklı değer reddedilir."
-          },
-          {
-            "name": "releaseId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Cookie istemcisinde zorunlu; Studio anahtarında kimlikten otomatik alınabilir. Farklı değer reddedilir."
-          },
-          {
-            "name": "releaseVersion",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Cookie istemcisinde zorunlu; Studio anahtarında kimlikten otomatik alınabilir. Farklı değer reddedilir."
-          }
-        ],
-        "summary": "Hesap oturumuyla kendi API anahtarlarını listele",
-        "security": [
-          {
-            "AccountSession": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Anahtar metadatası; sır değerleri dönmez"
-          }
-        }
-      },
-      "post": {
-        "operationId": "createToken",
-        "summary": "Hesap oturumuyla seçili sürüme API anahtarı oluştur",
-        "security": [
-          {
-            "AccountSession": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TokenCreate"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Anahtar sırrı yalnız bu yanıtta görünür"
-          },
-          "403": {
-            "description": "Studio anahtarı başka anahtar üretemez"
-          }
-        }
-      }
-    },
-    "/tokens/{tokenId}": {
-      "delete": {
-        "operationId": "revokeToken",
-        "summary": "Hesap oturumuyla kendi anahtarını iptal et",
-        "security": [
-          {
-            "AccountSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "tokenId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Anahtar iptal edildi"
-          }
-        }
-      }
-    },
     "/sites": {
       "get": {
         "operationId": "sites",
@@ -3843,9 +3643,6 @@
         "security": [
           {
             "StudioToken": []
-          },
-          {
-            "AccountSession": []
           }
         ],
         "responses": {
@@ -3863,12 +3660,6 @@
         "scheme": "bearer",
         "bearerFormat": "shpst_<64 hex>",
         "description": "Studio API panelinden oluşturulan, kapsamı ve süresi belirlenmiş anahtar. Front/Admin anahtarları kabul edilmez."
-      },
-      "AccountSession": {
-        "type": "apiKey",
-        "in": "cookie",
-        "name": "myshopiyz_account_session_v2",
-        "description": "Yalnız Studio/Accounts tarayıcı oturumu; anahtar yönetimi için kullanılır."
       }
     },
     "schemas": {
@@ -4372,6 +4163,11 @@
               "sources"
             ],
             "properties": {
+              "storeApiBaseUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Studio oturumunda seçili mağazanın entegrasyon adresi."
+              },
               "generation": {
                 "type": "integer",
                 "minimum": 0

@@ -17,7 +17,7 @@ endpoint does not inspect the active Studio publication. Saved legacy settings,
 an enabled extension or an installed app do not establish active theme delivery.
 Installing or enabling the legacy extension is not the Studio authoring flow.
 
-At `https://superadmin.shopiyz.com/api/studio/v1`, use:
+On your own store hostname, use the `/admin/api/v1/studio` base path:
 
 1. `GET /workspace` and `GET /contract` to read the exact selected installation,
    release, schema, section identifiers and defaults.
@@ -28,7 +28,6 @@ At `https://superadmin.shopiyz.com/api/studio/v1`, use:
 5. `GET /templates/{template}/delivery` to verify the actual published delivery.
 
 Studio credentials are separate from Admin API credentials. A Studio token is
-bound to the exact store, installation and immutable release; cookie clients must
-provide that selection explicitly. Use the Studio OpenAPI contract for request
+bound to the exact store, installation and immutable release. Use the [Studio OpenAPI contract](/openapi/shopiyz-studio-api.json) for request
 bodies and revision requirements. No Legacy Admin API setting grants Studio
 access, billing consent or publication authority.

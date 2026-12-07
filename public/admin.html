@@ -1760,6 +1760,7 @@
               <li><a class="nav-link" href="#metafield" data-nav-link><span>Metafield</span><span>›</span></a></li>
               <li><a class="nav-link" href="#mobile-support" data-nav-link><span>Mobile Support</span><span>›</span></a></li>
               <li><a class="nav-link" href="#online-store" data-nav-link><span>Online Store</span><span>›</span></a></li>
+              <li><a class="nav-link" href="#studio-api" data-nav-link><span>Studio API</span><span>›</span></a></li>
               <li>
                 <a class="nav-link" href="#orders" data-nav-link><span>Orders</span><span>›</span></a>
                 <ul class="subnav">
@@ -1916,6 +1917,24 @@ $response = $client->get(
     ]
   ]
 );</code></pre>
+            </div>
+          </section>
+
+          <section class="notice" id="studio-api" aria-labelledby="studio-api-title">
+            <div class="notice-content">
+              <h2 id="studio-api-title">Studio API ile mağaza sayfalarını yönetme</h2>
+              <p>Hakkımızda (<code>about</code>), Sık Sorulanlar (<code>faqs</code>) ve diğer London tema sayfaları için mağazanızın alan adındaki <code>/admin/api/v1/studio</code> yolunu kullanın. Örnek temel adres <code>https://magazaniz.example/admin/api/v1/studio</code>.</p>
+              <ol>
+                <li>Mağazanızı Tema Studio’da açın ve API bağlantısından gerekli şablon ve izinlerle bir Studio anahtarı oluşturun. İsteklerde <code>Authorization: Bearer &lt;Studio anahtarı&gt;</code> kullanın.</li>
+                <li><code>GET /templates/{template}/design</code> ile belgeyi ve güncel revizyonları okuyun. <code>GET /contract</code> şablon alanlarını ve varsayılanları gösterir.</li>
+                <li><code>PUT /templates/{template}/draft</code> isteğinde tam belgeyi ve <code>expectedRevision</code> değerini gönderin.</li>
+                <li><code>POST /templates/{template}/publish</code> isteğinde <code>expectedRevision</code>, <code>expectedDraftRevision</code>, <code>expectedBrandUpdatedAt</code> ve <code>confirmPublish: true</code> alanlarını gönderin. Ardından sayfayı mağaza alan adında açıp içeriği kontrol edin.</li>
+              </ol>
+              <p>Studio anahtarı seçili mağaza, tema kurulumu, sürüm ve şablonlarla sınırlıdır. Eski <code>theme_templates</code> kaydı, London Studio taslağını veya yayınını güncellemez.</p>
+              <div class="notice-actions">
+                <a class="primary-link" href="/openapi/shopiyz-studio-api.json">Studio OpenAPI</a>
+                <a href="/theme">Tema yönetimi rehberi</a>
+              </div>
             </div>
           </section>
 
