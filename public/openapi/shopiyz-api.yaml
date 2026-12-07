@@ -10,16 +10,16 @@ servers:
       store:
         default: development
         description: Store subdomain or custom store host.
-x-shopiyz-generated-at: "2026-11-12T13:16:23.391Z"
+x-shopiyz-generated-at: "2026-12-07T07:59:33.210Z"
 x-shopiyz-source: myshopiyz/src/lib/adminApiCatalog.ts
 x-shopiyz-base-path: /admin/api/v1
 x-shopiyz-summary:
   sections: 14
-  resources: 581
-  operations: 2261
-  registeredOperations: 2488
-  implementedOperations: 1776
-  capabilities: 1072
+  resources: 583
+  operations: 2271
+  registeredOperations: 2498
+  implementedOperations: 1786
+  capabilities: 1074
 paths:
   /abandoned_carts/customer_target_set.json:
     post:
@@ -159141,6 +159141,168 @@ paths:
       security:
         - ShopiyzAccessToken: []
         - ShopiyzBearerAuth: []
+    post:
+      operationId: createNativeInventoryPurchaseOrder
+      tags:
+        - "Inventory / Native Operations"
+      summary: "Create a Native count or measured purchase-order draft; no payment or stock movement is performed."
+      description: |-
+        Create a Native count or measured purchase-order draft; no payment or stock movement is performed.. Risk R1; confirmation none; step-up none.
+        Capability: inventory.native_operations. Risk: R1. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_operations
+      x-shopiyz-risk: R1
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["products:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: orders
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Create a Native count or measured purchase-order draft; no payment or stock movement is performed.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: mutation
+      x-risk: R1
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+        - "products:write"
+      x-audit-event: inventory.native_operations
+      x-request-schema: "#/components/schemas/NativePurchaseCreateInput"
+      x-response-schema: "#/components/schemas/NativeInventoryCommandResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativePurchaseCreateInput"
+      responses:
+        "201":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeInventoryCommandResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
   /inventory/native/purchase_orders/{document_id}.json:
     get:
       operationId: getNativeInventoryPurchaseOrder
@@ -159256,6 +159418,176 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/NativeInventoryDetailResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /inventory/native/purchase_orders/{document_id}/commands.json:
+    post:
+      operationId: commandNativeInventoryPurchaseOrder
+      tags:
+        - "Inventory / Native Operations"
+      summary: "Edit, order, close, cancel or receive measured goods through the Native workflow with an exact revision and atomic receipt."
+      description: |-
+        Edit, order, close, cancel or receive measured goods through the Native workflow with an exact revision and atomic receipt.. Risk R2; confirmation none; step-up none.
+        Capability: inventory.native_operations. Risk: R2. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_operations
+      x-shopiyz-risk: R2
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["products:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: orders
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: true
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Edit, order, close, cancel or receive measured goods through the Native workflow with an exact revision and atomic receipt.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: mutation
+      x-risk: R2
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+        - "products:write"
+      x-audit-event: inventory.native_operations
+      x-request-schema: "#/components/schemas/NativePurchaseCommandInput"
+      x-response-schema: "#/components/schemas/NativeInventoryCommandResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          description: "Legal document identifier."
+          schema:
+            type: string
+          example: document_123
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativePurchaseCommandInput"
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeInventoryCommandResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -159450,6 +159782,168 @@ paths:
       security:
         - ShopiyzAccessToken: []
         - ShopiyzBearerAuth: []
+    post:
+      operationId: createNativeInventoryTransfer
+      tags:
+        - "Inventory / Native Operations"
+      summary: "Create a Native inventory transfer draft using current staff authority and a durable token-bound receipt."
+      description: |-
+        Create a Native inventory transfer draft using current staff authority and a durable token-bound receipt.. Risk R1; confirmation none; step-up none.
+        Capability: inventory.native_operations. Risk: R1. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_operations
+      x-shopiyz-risk: R1
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["products:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: products
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Create a Native inventory transfer draft using current staff authority and a durable token-bound receipt.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: mutation
+      x-risk: R1
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+        - "products:write"
+      x-audit-event: inventory.native_operations
+      x-request-schema: "#/components/schemas/NativeTransferCreateInput"
+      x-response-schema: "#/components/schemas/NativeInventoryCommandResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativeTransferCreateInput"
+      responses:
+        "201":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeInventoryCommandResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
   /inventory/native/transfers/{document_id}.json:
     get:
       operationId: getNativeInventoryTransfer
@@ -159565,6 +160059,643 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/NativeInventoryDetailResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /inventory/native/transfers/{document_id}/commands.json:
+    post:
+      operationId: commandNativeInventoryTransfer
+      tags:
+        - "Inventory / Native Operations"
+      summary: "Edit, ship, receive, correct or cancel through the Native stock state machine with an exact revision and atomic receipt."
+      description: |-
+        Edit, ship, receive, correct or cancel through the Native stock state machine with an exact revision and atomic receipt.. Risk R2; confirmation none; step-up none.
+        Capability: inventory.native_operations. Risk: R2. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_operations
+      x-shopiyz-risk: R2
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["products:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: products
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: true
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Edit, ship, receive, correct or cancel through the Native stock state machine with an exact revision and atomic receipt.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: mutation
+      x-risk: R2
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+        - "products:write"
+      x-audit-event: inventory.native_operations
+      x-request-schema: "#/components/schemas/NativeTransferCommandInput"
+      x-response-schema: "#/components/schemas/NativeInventoryCommandResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          description: "Legal document identifier."
+          schema:
+            type: string
+          example: document_123
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativeTransferCommandInput"
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeInventoryCommandResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /inventory/native/warehouse.json:
+    get:
+      operationId: getNativeWarehouseOverview
+      tags:
+        - "Inventory / Native Warehouse"
+      summary: "Read bounded Native waves, bins, locations and eligible orders with current product and all-order authority; no schema or stock writes."
+      description: |-
+        Read bounded Native waves, bins, locations and eligible orders with current product and all-order authority; no schema or stock writes.. Risk R0; confirmation none; step-up none.
+        Capability: inventory.native_warehouse. Risk: R0. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_warehouse
+      x-shopiyz-risk: R0
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: read
+      x-shopiyz-read-only: true
+      x-shopiyz-scope-alternatives: [["admin:read"],["admin:write"],["products:read","orders:read"],["products:read","orders:write"],["products:write","orders:read"],["products:write","orders:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage","orders:manage"]
+      x-shopiyz-native-query-parameters: [{"name":"cursor","in":"query","required":false,"type":"string","description":"Canonical Native cursor; use the resource guide for exact window and cursor bounds."},{"name":"location_id","in":"query","required":false,"type":"string","description":"Canonical Native location_id; use the resource guide for exact window and cursor bounds."}]
+      x-shopiyz-rate-limit-group: products
+      x-shopiyz-rate-limit-cost: 1
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: true
+      x-ai-readonly: true
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: false
+      x-ai-human-summary: "Reads Read bounded Native waves, bins, locations and eligible orders with current product and all-order authority; no schema or stock writes. without changing store data."
+      x-ai-before-call:
+        - "Verify the caller has a valid store context and read scope."
+        - "Use filters and pagination before broad reads."
+      x-operation-kind: query
+      x-risk: R0
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: none
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:read"
+        - "admin:write"
+      x-audit-event: inventory.native_warehouse
+      x-response-schema: "#/components/schemas/NativeWarehouseOverviewResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          description: "Canonical Native cursor; use the resource guide for exact window and cursor bounds."
+          schema:
+            type: string
+        - name: location_id
+          in: query
+          required: false
+          description: "Canonical Native location_id; use the resource guide for exact window and cursor bounds."
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeWarehouseOverviewResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /inventory/native/warehouse/{wave_id}.json:
+    get:
+      operationId: getNativeWarehouseWave
+      tags:
+        - "Inventory / Native Warehouse"
+      summary: "Read one Native warehouse wave, exact task quantities, packages and audit records without lease hashes or fulfillment keys."
+      description: |-
+        Read one Native warehouse wave, exact task quantities, packages and audit records without lease hashes or fulfillment keys.. Risk R0; confirmation none; step-up none.
+        Capability: inventory.native_warehouse. Risk: R0. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_warehouse
+      x-shopiyz-risk: R0
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: read
+      x-shopiyz-read-only: true
+      x-shopiyz-scope-alternatives: [["admin:read"],["admin:write"],["products:read","orders:read"],["products:read","orders:write"],["products:write","orders:read"],["products:write","orders:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage","orders:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: products
+      x-shopiyz-rate-limit-cost: 1
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: true
+      x-ai-readonly: true
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: false
+      x-ai-human-summary: "Reads Read one Native warehouse wave, exact task quantities, packages and audit records without lease hashes or fulfillment keys. without changing store data."
+      x-ai-before-call:
+        - "Verify the caller has a valid store context and read scope."
+        - "Use filters and pagination before broad reads."
+      x-operation-kind: query
+      x-risk: R0
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: none
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:read"
+        - "admin:write"
+      x-audit-event: inventory.native_warehouse
+      x-response-schema: "#/components/schemas/NativeWarehouseWaveResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+      parameters:
+        - name: wave_id
+          in: path
+          required: true
+          description: "Wave Id path parameter."
+          schema:
+            type: string
+          example: wave_123
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeWarehouseWaveResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /inventory/native/warehouse/bins.json:
+    post:
+      operationId: saveNativeWarehouseBin
+      tags:
+        - "Inventory / Native Warehouse"
+      summary: "Save Native bin metadata and variant assignments with revision, store and current creator authority in the same transaction; no stock or order effects."
+      description: |-
+        Save Native bin metadata and variant assignments with revision, store and current creator authority in the same transaction; no stock or order effects.. Risk R1; confirmation none; step-up none.
+        Capability: inventory.native_warehouse. Risk: R1. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: inventory.native_warehouse
+      x-shopiyz-risk: R1
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["products:write","orders:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["products:manage","orders:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: products
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Save Native bin metadata and variant assignments with revision, store and current creator authority in the same transaction; no stock or order effects.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: mutation
+      x-risk: R1
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+      x-audit-event: inventory.native_warehouse
+      x-request-schema: "#/components/schemas/NativeWarehouseBinSaveInput"
+      x-response-schema: "#/components/schemas/NativeWarehouseBinSaveResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativeWarehouseBinSaveInput"
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeWarehouseBinSaveResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -166518,6 +167649,168 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/NativeLoyaltyManagementResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+    patch:
+      operationId: saveNativeLoyaltySettings
+      tags:
+        - "Other Admin API / Native"
+      summary: "Save prospective Native loyalty policy with current creator authority, exact prior timestamp and durable token-bound receipt; no wallet or financial changes."
+      description: |-
+        Save prospective Native loyalty policy with current creator authority, exact prior timestamp and durable token-bound receipt; no wallet or financial changes.. Risk R1; confirmation none; step-up none.
+        Capability: loyalty.native. Risk: R1. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: loyalty.native
+      x-shopiyz-risk: R1
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["admin:write"],["settings:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: ["settings:manage"]
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: admin_api_global
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: true
+      x-ai-human-summary: "Changes store data through Save prospective Native loyalty policy with current creator authority, exact prior timestamp and durable token-bound receipt; no wallet or financial changes.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Send a stable Idempotency-Key for retries."
+      x-operation-kind: configuration
+      x-risk: R1
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: required
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "admin:write"
+        - "settings:write"
+      x-audit-event: loyalty.native
+      x-request-schema: "#/components/schemas/NativeLoyaltyPolicySaveInput"
+      x-response-schema: "#/components/schemas/NativeLoyaltyPolicySaveResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+        -
+          name: Idempotency-Key
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          example: order-cancel-ord_1001-20260710
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: "Required for retry-safe write/delete/job operations marked as idempotent."
+          schema:
+            type: string
+          example: order-cancel-ord_1001-20260710
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativeLoyaltyPolicySaveInput"
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeLoyaltyPolicySaveResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -205307,6 +206600,313 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalServerError"
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+  /orders/{order_id}/shipping_handoff.json:
+    get:
+      operationId: getShippingSourceHandoff
+      tags:
+        - "Orders / Native Shipping Handoff"
+      summary: "Read the enrolled one-order carrier ownership scope; requires a store-bound orders write token."
+      description: |-
+        Read the enrolled one-order carrier ownership scope; requires a store-bound orders write token.. Risk R0; confirmation none; step-up none.
+        Capability: orders.native_shipping_handoff. Risk: R0. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: orders.native_shipping_handoff
+      x-shopiyz-risk: R0
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: read
+      x-shopiyz-read-only: true
+      x-shopiyz-scope-alternatives: [["orders:write"],["admin:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: []
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: orders
+      x-shopiyz-rate-limit-cost: 1
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: true
+      x-ai-readonly: true
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: false
+      x-ai-human-summary: "Reads Read the enrolled one-order carrier ownership scope; requires a store-bound orders write token. without changing store data."
+      x-ai-before-call:
+        - "Verify the caller has a valid store context and read scope."
+        - "Use filters and pagination before broad reads."
+      x-operation-kind: query
+      x-risk: R0
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: none
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "orders:write"
+        - "admin:write"
+      x-audit-event: orders.native_shipping_handoff
+      x-response-schema: "#/components/schemas/NativeShippingHandoffPolicyResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          description: "Order identifier."
+          schema:
+            type: string
+          example: order_123
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeShippingHandoffPolicyResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+      security:
+        - ShopiyzAccessToken: []
+        - ShopiyzBearerAuth: []
+    post:
+      operationId: recordShippingSourceHandoff
+      tags:
+        - "Orders / Native Shipping Handoff"
+      summary: "Record monotonic source-held evidence only for an enrolled web order. Does not create a carrier shipment or change money."
+      description: |-
+        Record monotonic source-held evidence only for an enrolled web order. Does not create a carrier shipment or change money.. Risk R1; confirmation none; step-up none.
+        Capability: orders.native_shipping_handoff. Risk: R1. Confirmation: none. Step-up: none.
+      x-shopiyz-capability: orders.native_shipping_handoff
+      x-shopiyz-risk: R1
+      x-shopiyz-confirmation: none
+      x-shopiyz-step-up: none
+      x-shopiyz-operation-kind: write
+      x-shopiyz-read-only: false
+      x-shopiyz-scope-alternatives: [["orders:write"],["admin:write"]]
+      x-shopiyz-scope-matching: "any group, all scopes within that group"
+      x-shopiyz-native-permissions: []
+      x-shopiyz-native-query-parameters: []
+      x-shopiyz-rate-limit-group: orders
+      x-shopiyz-rate-limit-cost: 3
+      x-shopiyz-rate-limit-bucket: 40
+      x-shopiyz-rate-limit-restore-rate: 2
+      x-shopiyz-rate-limit-scope: store_token
+      x-shopiyz-rate-limit-algorithm: leaky_bucket
+      x-shopiyz-rate-limit-headers:
+        - X-Shopiyz-Api-Call-Limit
+        - X-Shopiyz-Api-Call-Remaining
+        - X-Shopiyz-Api-Call-Restore-Rate
+        - X-Shopiyz-Api-Call-Reset
+        - X-Shopiyz-Shop-Api-Call-Limit
+        - X-Shopiyz-Api-Bucket-Size
+        - X-Shopiyz-Api-Restore-Rate
+        - X-Shopiyz-Api-Cost
+        - X-Shopiyz-RateLimit-Remaining
+        - X-Shopiyz-API-Limit
+        - X-Shopiyz-API-Remaining
+        - X-Shopiyz-API-Retry-After
+        - X-Request-Id
+      x-shopiyz-implemented: true
+      x-shopiyz-execution-mode: native
+      x-shopiyz-preview-required: false
+      x-shopiyz-rollback-supported: false
+      x-ai-safe: false
+      x-ai-readonly: false
+      x-ai-requires-confirmation: false
+      x-ai-destructive: false
+      x-ai-idempotency-required: false
+      x-ai-human-summary: "Changes store data through Record monotonic source-held evidence only for an enrolled web order. Does not create a carrier shipment or change money.; confirmation policy is none."
+      x-ai-before-call:
+        - "Show the merchant a concise summary of the intended change."
+        - "Confirm the exact target resource before sending the mutation."
+        - "Avoid automatic retries unless the request is safe to repeat."
+      x-operation-kind: mutation
+      x-risk: R1
+      x-confirmation: none
+      x-step-up: none
+      x-idempotency: recommended
+      x-preview-supported: false
+      x-rollback-supported: false
+      x-required-roles:
+        - merchant_staff
+      x-required-scopes:
+        - "orders:write"
+        - "admin:write"
+      x-audit-event: orders.native_shipping_handoff
+      x-request-schema: "#/components/schemas/NativeShippingHandoffRequest"
+      x-response-schema: "#/components/schemas/NativeShippingHandoffResponse"
+      x-required-headers:
+        -
+          name: X-Shopiyz-Access-Token
+          required: true
+          description: "Admin API access token. Authorization: Bearer is accepted by clients that prefer bearer syntax."
+          example: "shpat_••••••••••••"
+        -
+          name: Authorization
+          required: false
+          description: "Bearer token alternative: Authorization: Bearer <token>."
+          example: "Bearer shpat_••••••••••••"
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          description: "Order identifier."
+          schema:
+            type: string
+          example: order_123
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NativeShippingHandoffRequest"
+      responses:
+        "200":
+          description: Successful response
+          headers:
+            X-Shopiyz-Api-Call-Limit:
+              $ref: "#/components/headers/XShopiyzApiCallLimit"
+            X-Shopiyz-Api-Bucket-Size:
+              $ref: "#/components/headers/XShopiyzApiBucketSize"
+            X-Shopiyz-Api-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzApiRestoreRate"
+            X-Shopiyz-Api-Cost:
+              $ref: "#/components/headers/XShopiyzApiCost"
+            X-Shopiyz-RateLimit-Remaining:
+              $ref: "#/components/headers/XShopiyzRateLimitRemaining"
+            X-Shopiyz-API-Limit:
+              $ref: "#/components/headers/XShopiyzAPILimit"
+            X-Shopiyz-API-Remaining:
+              $ref: "#/components/headers/XShopiyzAPIRemaining"
+            X-Shopiyz-API-Restore-Rate:
+              $ref: "#/components/headers/XShopiyzAPIRestoreRate"
+            X-Shopiyz-API-Retry-After:
+              $ref: "#/components/headers/XShopiyzAPIRetryAfter"
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NativeShippingHandoffResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "413":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "428":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
+        "503":
+          description: Runtime error declared by the source registry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApiError'
       security:
         - ShopiyzAccessToken: []
         - ShopiyzBearerAuth: []
@@ -363300,6 +364900,24 @@ components:
           type: object
           properties:
             kind:
+              const: email_engagement
+            state:
+              enum:
+                - engaged
+                - inactive
+            days:
+              type: integer
+              minimum: 1
+              maximum: 180
+          required:
+            - kind
+            - state
+            - days
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            kind:
               const: purchase_aggregate
             selectorRef:
               type: string
@@ -367157,6 +368775,103 @@ components:
               type: array
               items:
                 type: string
+    NativeShippingHandoffRequest:
+      type: object
+      required:
+        - version
+        - providerKey
+        - sourceOrderId
+        - sourceMethodCode
+        - sourceHeld
+        - totalMinor
+        - currency
+        - checkedAt
+        - invoiceId
+        - invoiceAt
+      properties:
+        version:
+          type: integer
+          enum:
+            - 1
+        providerKey:
+          type: string
+          enum:
+            - aras-kargo
+            - mng-kargo
+            - ptt-kargo
+        sourceOrderId:
+          type: string
+          pattern: "^[0-9]{1,20}$"
+        sourceMethodCode:
+          type: string
+          enum:
+            - ShopiyzNativeFulfillment
+        sourceHeld:
+          type: boolean
+        totalMinor:
+          type: integer
+        currency:
+          type: string
+        checkedAt:
+          type: string
+          format: date-time
+        invoiceId:
+          type: string
+          nullable: true
+        invoiceAt:
+          type: string
+          format: date-time
+          nullable: true
+    NativeShippingHandoffResponse:
+      type: object
+      properties:
+        recorded:
+          type: boolean
+        sourceHeld:
+          type: boolean
+        invoiceConfirmed:
+          type: boolean
+    NativeShippingHandoffPolicyResponse:
+      type: object
+      required:
+        - schema
+        - storeId
+        - orderId
+        - carrierPrepared
+        - policy
+      properties:
+        schema:
+          type: string
+        storeId:
+          type: string
+        orderId:
+          type: string
+        carrierPrepared:
+          type: boolean
+        policy:
+          type: object
+          nullable: true
+        sourceReleaseAllowed:
+          type: boolean
+          description: "Read-only clearance to release only the Source observer receipt: revoked fresh hold, unchanged unshipped web order, Source/paused policy and no active or uncertain Native carrier mutation. Not permission to create a shipment."
+        sourceHandoff:
+          type: object
+          nullable: true
+          required:
+            - sourceOrderId
+            - providerKey
+            - sourceHeld
+            - checkedAt
+          properties:
+            sourceOrderId:
+              type: string
+            providerKey:
+              type: string
+            sourceHeld:
+              type: boolean
+            checkedAt:
+              type: string
+              format: date-time
     StockAuthorityError:
       type: object
       properties:
@@ -368686,6 +370401,1006 @@ components:
             $ref: "#/components/schemas/NativeInventoryEvent"
         measured:
           const: true
+      additionalProperties: false
+    NativeTransferDraftLine:
+      type: object
+      properties:
+        variantId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+      required:
+        - variantId
+        - quantity
+      additionalProperties: false
+    NativePurchaseDraftLine:
+      oneOf:
+        -
+          type: object
+          properties:
+            variantId:
+              type: string
+              minLength: 1
+              maxLength: 160
+            quantity:
+              type: integer
+              minimum: 1
+              maximum: 1000000
+            unitCost:
+              type: number
+              minimum: 0
+              maximum: 1000000000
+          required:
+            - variantId
+            - quantity
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            variantId:
+              type: string
+              minLength: 1
+              maxLength: 160
+            measuredQuantity:
+              type: string
+              minLength: 1
+              maxLength: 100
+            unitCost:
+              type: number
+              minimum: 0
+              maximum: 1000000000
+          required:
+            - variantId
+            - measuredQuantity
+          additionalProperties: false
+    NativeTransferShipLine:
+      type: object
+      properties:
+        lineId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+      required:
+        - lineId
+        - quantity
+      additionalProperties: false
+    NativeTransferReceiptLine:
+      type: object
+      properties:
+        lineId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        accepted:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        rejected:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        cancelled:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        overage:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        reason:
+          type: string
+          maxLength: 1000
+      required:
+        - lineId
+      additionalProperties: false
+    NativeTransferCorrectionLine:
+      type: object
+      properties:
+        lineId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        accepted:
+          type: integer
+          minimum: -1000000
+          maximum: 1000000
+        rejected:
+          type: integer
+          minimum: -1000000
+          maximum: 1000000
+        cancelled:
+          type: integer
+          minimum: -1000000
+          maximum: 1000000
+        overage:
+          type: integer
+          minimum: -1000000
+          maximum: 1000000
+        reason:
+          type: string
+          maxLength: 1000
+      required:
+        - lineId
+      additionalProperties: false
+    NativeTransferCreateInput:
+      type: object
+      properties:
+        supplierName:
+          type: string
+          minLength: 1
+          maxLength: 240
+        reference:
+          type: string
+          maxLength: 160
+        note:
+          type: string
+          maxLength: 4000
+        expectedAt:
+          type:
+            - string
+            - "null"
+          maxLength: 100
+        sourceLocationId:
+          type:
+            - string
+            - "null"
+          maxLength: 160
+        destinationLocationId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        purchaseOrderId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/NativeTransferDraftLine"
+      required:
+        - destinationLocationId
+      additionalProperties: false
+      anyOf:
+        -
+          required:
+            - lines
+        -
+          required:
+            - purchaseOrderId
+    NativePurchaseCreateInput:
+      type: object
+      properties:
+        supplierName:
+          type: string
+          minLength: 1
+          maxLength: 240
+        reference:
+          type: string
+          maxLength: 160
+        note:
+          type: string
+          maxLength: 4000
+        expectedAt:
+          type:
+            - string
+            - "null"
+          maxLength: 100
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/NativePurchaseDraftLine"
+      required:
+        - supplierName
+        - lines
+      additionalProperties: false
+    NativeTransferCommandInput:
+      oneOf:
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - edit
+            expectedRevision:
+              type: integer
+              minimum: 1
+            reference:
+              type: string
+              maxLength: 160
+            note:
+              type: string
+              maxLength: 4000
+            expectedAt:
+              type:
+                - string
+                - "null"
+              maxLength: 100
+            lines:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/NativeTransferDraftLine"
+          required:
+            - action
+            - expectedRevision
+            - lines
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - ship
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+            lines:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/NativeTransferShipLine"
+          required:
+            - action
+            - expectedRevision
+            - lines
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - receive
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+            lines:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/NativeTransferReceiptLine"
+          required:
+            - action
+            - expectedRevision
+            - lines
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - correct-receipt
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+            lines:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/NativeTransferCorrectionLine"
+          required:
+            - action
+            - expectedRevision
+            - lines
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - cancel
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+          required:
+            - action
+            - expectedRevision
+            - note
+          additionalProperties: false
+    NativePurchaseCommandInput:
+      oneOf:
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - edit
+            expectedRevision:
+              type: integer
+              minimum: 1
+            supplierName:
+              type: string
+              minLength: 1
+              maxLength: 240
+            reference:
+              type: string
+              maxLength: 160
+            note:
+              type: string
+              maxLength: 4000
+            expectedAt:
+              type:
+                - string
+                - "null"
+              maxLength: 100
+            lines:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/NativePurchaseDraftLine"
+          required:
+            - action
+            - expectedRevision
+            - supplierName
+            - lines
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - order
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+          required:
+            - action
+            - expectedRevision
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - close
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+          required:
+            - action
+            - expectedRevision
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - cancel
+            expectedRevision:
+              type: integer
+              minimum: 1
+            note:
+              type: string
+              maxLength: 4000
+          required:
+            - action
+            - expectedRevision
+          additionalProperties: false
+        -
+          type: object
+          properties:
+            action:
+              type: string
+              enum:
+                - receive-measured
+            expectedRevision:
+              type: integer
+              minimum: 1
+            lineId:
+              type: string
+              minLength: 1
+              maxLength: 160
+            locationId:
+              type: string
+              minLength: 1
+              maxLength: 160
+            measuredQuantity:
+              type: string
+              minLength: 1
+              maxLength: 100
+            note:
+              type: string
+              maxLength: 4000
+          required:
+            - action
+            - expectedRevision
+            - lineId
+            - locationId
+            - measuredQuantity
+          additionalProperties: false
+    NativeInventoryCommandResponse:
+      type: object
+      required:
+        - id
+        - revision
+        - status
+        - publication
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 160
+        revision:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum:
+            - draft
+            - ordered
+            - closed
+            - cancelled
+            - in_transit
+            - partially_received
+            - completed
+        stockChanged:
+          type: boolean
+        replayed:
+          type: boolean
+        productIds:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+        lineId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        receivedUnits:
+          type: integer
+          minimum: 0
+        movementId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        publication:
+          type: object
+          properties:
+            mode:
+              type: string
+              enum:
+                - durable_outbox
+            enqueued:
+              type: boolean
+          required:
+            - mode
+            - enqueued
+          additionalProperties: false
+      additionalProperties: true
+    NativeWarehouseWave:
+      type: object
+      required:
+        - id
+        - locationId
+        - name
+        - state
+        - revision
+        - leaseActorId
+        - leaseExpiresAt
+      properties:
+        id:
+          type: string
+        locationId:
+          type: string
+        name:
+          type: string
+        state:
+          type: string
+        revision:
+          type: integer
+        leaseActorId:
+          type:
+            - string
+            - "null"
+        leaseExpiresAt:
+          type:
+            - string
+            - "null"
+      additionalProperties: false
+    NativeWarehouseBin:
+      type: object
+      required:
+        - store_id
+        - id
+        - location_id
+        - code
+        - name
+        - sort_order
+        - enabled
+        - revision
+        - created_at
+        - updated_at
+        - variantIds
+      properties:
+        store_id:
+          type: string
+        id:
+          type: string
+        location_id:
+          type: string
+        code:
+          type: string
+        name:
+          type: string
+        sort_order:
+          type: integer
+        enabled:
+          type: integer
+          enum:
+            - 0
+            - 1
+        revision:
+          type: integer
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        variantIds:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+      additionalProperties: false
+    NativeWarehouseLocation:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      additionalProperties: false
+    NativeWarehouseEligibleOrder:
+      type: object
+      required:
+        - id
+        - order_number
+        - revision
+        - line_count
+      properties:
+        id:
+          type: string
+        order_number:
+          type: string
+        revision:
+          type: integer
+        line_count:
+          type: integer
+      additionalProperties: false
+    NativeWarehouseTaskLine:
+      type: object
+      required:
+        - store_id
+        - id
+        - wave_id
+        - order_id
+        - order_revision
+        - delivery_group_id
+        - method
+        - line_item_id
+        - variant_id
+        - title
+        - sku
+        - bin_id
+        - quantity_units
+        - quantity_scale
+        - unit
+        - picked_units
+        - short_units
+        - revision
+        - created_at
+        - updated_at
+        - bin_code
+        - bin_sort
+        - order_number
+      properties:
+        store_id:
+          type: string
+        id:
+          type: string
+        wave_id:
+          type: string
+        order_id:
+          type: string
+        order_revision:
+          type: integer
+        delivery_group_id:
+          type: string
+        method:
+          type: string
+        line_item_id:
+          type: string
+        variant_id:
+          type: string
+        title:
+          type: string
+        sku:
+          type:
+            - string
+            - "null"
+        bin_id:
+          type:
+            - string
+            - "null"
+        quantity_units:
+          type: integer
+        quantity_scale:
+          type: integer
+        unit:
+          type: string
+        picked_units:
+          type: integer
+        short_units:
+          type: integer
+        revision:
+          type: integer
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        bin_code:
+          type:
+            - string
+            - "null"
+        bin_sort:
+          type:
+            - integer
+            - "null"
+        order_number:
+          type: string
+      additionalProperties: false
+    NativeWarehousePackage:
+      type: object
+      required:
+        - store_id
+        - id
+        - wave_id
+        - order_id
+        - delivery_group_id
+        - state
+        - revision
+        - order_revision
+        - fulfillment_id
+        - created_by
+        - created_at
+        - updated_at
+      properties:
+        store_id:
+          type: string
+        id:
+          type: string
+        wave_id:
+          type: string
+        order_id:
+          type: string
+        delivery_group_id:
+          type: string
+        state:
+          type: string
+        revision:
+          type: integer
+        order_revision:
+          type:
+            - integer
+            - "null"
+        fulfillment_id:
+          type:
+            - string
+            - "null"
+        created_by:
+          type: string
+        created_at:
+          type: string
+        updated_at:
+          type: string
+      additionalProperties: false
+    NativeWarehouseAllocation:
+      type: object
+      required:
+        - store_id
+        - package_id
+        - task_line_id
+        - units
+        - created_at
+      properties:
+        store_id:
+          type: string
+        package_id:
+          type: string
+        task_line_id:
+          type: string
+        units:
+          type: integer
+        created_at:
+          type: string
+      additionalProperties: false
+    NativeWarehouseEvent:
+      type: object
+      required:
+        - actor_id
+        - action
+        - payload_json
+        - created_at
+      properties:
+        actor_id:
+          type: string
+        action:
+          type: string
+        payload_json:
+          type: string
+          description: "JSON object containing only action-specific public facts. Private fulfillment/operation keys and unknown fields are omitted; unknown actions expose an empty object. Invalid stored facts return503."
+        created_at:
+          type: string
+      additionalProperties: false
+    NativeWarehouseOverviewResponse:
+      type: object
+      required:
+        - waves
+        - bins
+        - binsTruncated
+        - locations
+        - eligibleOrders
+        - nextCursor
+      properties:
+        waves:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/NativeWarehouseWave"
+        bins:
+          type: array
+          maxItems: 500
+          items:
+            $ref: "#/components/schemas/NativeWarehouseBin"
+        binsTruncated:
+          type: boolean
+        locations:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/NativeWarehouseLocation"
+        eligibleOrders:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/NativeWarehouseEligibleOrder"
+        nextCursor:
+          type:
+            - string
+            - "null"
+      additionalProperties: false
+    NativeWarehouseWaveResponse:
+      type: object
+      required:
+        - wave
+        - lines
+        - packages
+        - allocations
+        - events
+      properties:
+        wave:
+          $ref: "#/components/schemas/NativeWarehouseWave"
+        lines:
+          type: array
+          maxItems: 200
+          items:
+            $ref: "#/components/schemas/NativeWarehouseTaskLine"
+        packages:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/NativeWarehousePackage"
+        allocations:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: "#/components/schemas/NativeWarehouseAllocation"
+        events:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/NativeWarehouseEvent"
+      additionalProperties: false
+    NativeWarehouseBinSaveInput:
+      type: object
+      required:
+        - locationId
+        - code
+        - name
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9_:-]{1,160}$"
+          minLength: 1
+          maxLength: 160
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740990
+        locationId:
+          type: string
+          pattern: "^[A-Za-z0-9_:-]{1,160}$"
+          minLength: 1
+          maxLength: 160
+        code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        sortOrder:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          default: 0
+        enabled:
+          type: boolean
+          default: true
+        variantIds:
+          type: array
+          items:
+            type: string
+            pattern: "^[A-Za-z0-9_:-]{1,160}$"
+            minLength: 1
+            maxLength: 160
+          maxItems: 100
+          uniqueItems: true
+          default:
+            []
+      oneOf:
+        -
+          required:
+            - id
+            - expectedRevision
+        -
+          not:
+            anyOf:
+              -
+                required:
+                  - id
+              -
+                required:
+                  - expectedRevision
+      additionalProperties: false
+    NativeWarehouseBinSaveResponse:
+      type: object
+      required:
+        - id
+        - revision
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9_:-]{1,160}$"
+          minLength: 1
+          maxLength: 160
+        revision:
+          type: integer
+          minimum: 1
+        replayed:
+          type: boolean
+      additionalProperties: false
+    NativeLoyaltyPolicySaveInput:
+      type: object
+      required:
+        - enabled
+      properties:
+        enabled:
+          type: boolean
+        earnBps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+          description: "Omit to preserve current value or use100 for a new policy. Zero is valid."
+        returnWindowDays:
+          type: integer
+          minimum: 0
+          maximum: 365
+          description: "Omit to preserve current value or use14 for a new policy. Zero is valid."
+        expectedUpdatedAt:
+          type:
+            - string
+            - "null"
+          minLength: 1
+          maxLength: 100
+          description: "Exact current policy.updated_at required for an update. Omit or null for a create."
+      additionalProperties: false
+    NativeLoyaltyPolicySaveResponse:
+      type: object
+      required:
+        - policy
+        - currency
+        - pointMinorPerUnit
+      properties:
+        policy:
+          type: object
+          required:
+            - store_id
+            - enabled
+            - currency
+            - earn_bps
+            - return_window_days
+            - effective_at
+            - updated_at
+          properties:
+            store_id:
+              type: string
+            enabled:
+              type: integer
+              enum:
+                - 0
+                - 1
+            currency:
+              type: string
+            earn_bps:
+              type: integer
+              minimum: 0
+              maximum: 10000
+            return_window_days:
+              type: integer
+              minimum: 0
+              maximum: 365
+            effective_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+          additionalProperties: false
+        currency:
+          type: string
+        pointMinorPerUnit:
+          type: integer
+          const: 100
+        replayed:
+          type: boolean
       additionalProperties: false
 security:
   - ShopiyzAccessToken: []

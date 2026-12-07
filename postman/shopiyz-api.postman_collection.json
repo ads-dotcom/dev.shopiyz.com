@@ -7755,6 +7755,18 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "x-shopiyz-customer-cart-identity",
+                "value": "{{customer_cart_identity}}",
+                "type": "text",
+                "description": "Read session.customerCartIdentity from GET /api/storefront/v2/account?view=cart-identity-v1 using this same actual Native cookie session."
+              },
+              {
+                "key": "Cookie",
+                "value": "faprika_customer_session={{native_customer_session}}",
+                "disabled": true,
+                "description": "Prefer the normal customer cookie jar. Enable only with your own actual Native session. Admin, Storefront and OAuth bearer tokens do not replace this session."
               }
             ],
             "url": {
@@ -7769,7 +7781,7 @@
                 "customer-cart"
               ]
             },
-            "description": "Get canonical customer cart"
+            "description": "Native same-origin customer session plus its current customer_cart_identity are required. First call GET /api/storefront/v2/account?view=cart-identity-v1 with that cookie; copy session.customerCartIdentity. The binding is not a bearer token. See guides/storefront-account-v2.md."
           },
           "response": []
         },
@@ -7786,12 +7798,24 @@
                 "key": "Idempotency-Key",
                 "value": "{{operation_key}}",
                 "type": "text",
-                "disabled": true
+                "disabled": false
               },
               {
                 "key": "Content-Type",
                 "value": "application/json",
                 "type": "text"
+              },
+              {
+                "key": "x-shopiyz-customer-cart-identity",
+                "value": "{{customer_cart_identity}}",
+                "type": "text",
+                "description": "Read session.customerCartIdentity from GET /api/storefront/v2/account?view=cart-identity-v1 using this same actual Native cookie session."
+              },
+              {
+                "key": "Cookie",
+                "value": "faprika_customer_session={{native_customer_session}}",
+                "disabled": true,
+                "description": "Prefer the normal customer cookie jar. Enable only with your own actual Native session. Admin, Storefront and OAuth bearer tokens do not replace this session."
               }
             ],
             "url": {
@@ -7806,10 +7830,10 @@
                 "customer-cart"
               ]
             },
-            "description": "Update canonical customer cart",
+            "description": "Native same-origin customer session plus its current customer_cart_identity are required. First call GET /api/storefront/v2/account?view=cart-identity-v1 with that cookie; copy session.customerCartIdentity. The binding is not a bearer token. See guides/storefront-account-v2.md. This example uses revision0 only for an initial null cart. Set the latest GET cart.revision before changing it; items is the complete desired cart. Reuse the same operation_key and body after a lost response; use a new key for a new mutation. Stale revision409 returns the current cart. Never send items:[] merely to try the example: it removes all owned cart lines.",
             "body": {
               "mode": "raw",
-              "raw": "{}",
+              "raw": "{\n  \"currency\": \"{{currency}}\",\n  \"revision\": 0,\n  \"items\": [\n    {\n      \"variantId\": \"{{variant_id}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -15522,6 +15546,464 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Native inventory commands",
+      "description": "Real Native stock state machines. Requires a current products:manage creator and products:write/admin:write scope. Set owned document/line/location IDs and current revision; each new logical command needs a unique operation_key. Compatibility IDs are separate. These writes are not run by documentation validation.",
+      "item": [
+        {
+          "name": "Create Native transfer draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceLocationId\": \"{{native_inventory_source_location_id}}\",\n  \"destinationLocationId\": \"{{native_inventory_destination_location_id}}\",\n  \"lines\": [\n    {\n      \"variantId\": \"{{native_inventory_variant_id}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/transfers.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "transfers.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ship Native transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"ship\",\n  \"expectedRevision\": {{native_inventory_document_revision}},\n  \"lines\": [\n    {\n      \"lineId\": \"{{native_inventory_transfer_line_id}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/transfers/{{native_inventory_transfer_id}}/commands.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "transfers",
+                "{{native_inventory_transfer_id}}",
+                "commands.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Native purchase order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierName\": \"Owned supplier\",\n  \"lines\": [\n    {\n      \"variantId\": \"{{native_inventory_variant_id}}\",\n      \"quantity\": 1,\n      \"unitCost\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/purchase_orders.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "purchase_orders.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Order Native purchase order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"order\",\n  \"expectedRevision\": {{native_inventory_document_revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/purchase_orders/{{native_inventory_purchase_order_id}}/commands.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "purchase_orders",
+                "{{native_inventory_purchase_order_id}}",
+                "commands.json"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Native warehouse reads",
+      "item": [
+        {
+          "name": "Native warehouse overview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/warehouse.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "warehouse.json"
+              ]
+            },
+            "description": "Requires current linked Native creator with products:manage and orders:manage; restricted B2B staff denied. Read-only; no installer or external provider call."
+          },
+          "response": []
+        },
+        {
+          "name": "Native warehouse wave",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/warehouse/{{native_warehouse_wave_id}}.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "warehouse",
+                "{{native_warehouse_wave_id}}.json"
+              ]
+            },
+            "description": "Requires current linked Native creator with products:manage and orders:manage; restricted B2B staff denied. Read-only; no installer or external provider call."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Native warehouse bin command",
+      "item": [
+        {
+          "name": "Save Native warehouse bin metadata",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locationId\": \"{{native_warehouse_bin_location_id}}\",\n  \"code\": \"API-QA-01\",\n  \"name\": \"Manual API bin\",\n  \"enabled\": false,\n  \"variantIds\": [\n    \"{{native_warehouse_bin_variant_id}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/inventory/native/warehouse/bins.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "inventory",
+                "native",
+                "warehouse",
+                "bins.json"
+              ]
+            },
+            "description": "Manual Native bin metadata and assignment upsert. Current linked product and all-order management authority, Idempotency-Key and installed release schema required. No stock, order, fulfillment or supplier effects. For updates also send id and expectedRevision; location cannot change."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Native loyalty policy command",
+      "item": [
+        {
+          "name": "Save prospective Native loyalty policy",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{operation_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": false,\n  \"earnBps\": 0,\n  \"returnWindowDays\": 14,\n  \"expectedUpdatedAt\": \"{{native_loyalty_updated_at}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/loyalty/native/settings.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "loyalty",
+                "native",
+                "settings.json"
+              ]
+            },
+            "description": "Manual prospective policy write. Read GET /loyalty/native/settings.json and set native_loyalty_updated_at to exact policy.updated_at before updating. Only when policy is absent omit expectedUpdatedAt or send null. Keep one operation_key across uncertain retries. Requires settings:write/admin:write and current linked settings:manage creator. No wallet reconciliation, point grants, cash, notification or provider calls."
+          }
+        }
+      ]
+    },
+    {
+      "name": "orders.native_shipping_handoff",
+      "item": [
+        {
+          "name": "Read the enrolled one-order carrier ownership scope; requires a store-bound orders write token.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/orders/{{order_id}}/shipping_handoff.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "orders",
+                "{{order_id}}",
+                "shipping_handoff.json"
+              ]
+            },
+            "description": "Read the enrolled one-order carrier ownership scope; requires a store-bound orders write token."
+          },
+          "response": []
+        },
+        {
+          "name": "Record monotonic source-held evidence only for an enrolled web order. Does not create a carrier shipment or change money.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/api/v1/orders/{{order_id}}/shipping_handoff.json",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "v1",
+                "orders",
+                "{{order_id}}",
+                "shipping_handoff.json"
+              ]
+            },
+            "description": "Record monotonic source-held evidence only for an enrolled web order. Does not create a carrier shipment or change money.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -16379,6 +16861,64 @@
     {
       "key": "inventory_document_id",
       "value": ""
+    },
+    {
+      "key": "native_inventory_source_location_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_destination_location_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_variant_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_transfer_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_transfer_line_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_purchase_order_id",
+      "value": "REPLACE_WITH_OWNED_ID",
+      "type": "string"
+    },
+    {
+      "key": "native_inventory_document_revision",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "native_warehouse_wave_id",
+      "value": "replace-with-wave-id-from-overview"
+    },
+    {
+      "key": "native_warehouse_bin_location_id",
+      "value": "replace_with_own_active_location_id",
+      "type": "string"
+    },
+    {
+      "key": "native_warehouse_bin_variant_id",
+      "value": "replace_with_own_variant_id",
+      "type": "string"
+    },
+    {
+      "key": "native_loyalty_updated_at",
+      "value": "CURRENT_POLICY_UPDATED_AT"
+    },
+    {
+      "key": "customer_cart_identity",
+      "value": "",
+      "type": "string"
     }
   ]
 }

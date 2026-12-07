@@ -1220,6 +1220,31 @@
             "type": "object",
             "properties": {
               "kind": {
+                "const": "email_engagement"
+              },
+              "state": {
+                "enum": [
+                  "engaged",
+                  "inactive"
+                ]
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "kind",
+              "state",
+              "days"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
                 "const": "purchase_aggregate"
               },
               "selectorRef": {
@@ -1891,7 +1916,7 @@
     "functions/_lib/customer-segment-continuation.ts": "5e577103d1cacae06d89681f5e7e4f0bf848de98ca598e22aed67da48f1c098e",
     "functions/_lib/customer-segment-audience.ts": "e166d434b4907a330d699677e40af42d51b25fca2efdd90a3aeab7e3562f2c2d",
     "functions/_lib/customer-segment-migration.ts": "4d04e7d6ec4998d7243949b50e154543f28baeaecf4d51bc012742a141b347f0",
-    "src/lib/customerSegments.ts": "0991c9f2d54c092f76777ddc8f170729ede82bf939367b13fee76cabad800c2d",
+    "src/lib/customerSegments.ts": "fbcd46fa989182cec247d74086279ae49fd8f1c864f1f8b27e56021da31bac40",
     "src/lib/customerSegmentCustomFields.ts": "f86245dbd183afed799de84ca83094ac9e8e66cfd901e90172cbf4fb89dcedf2"
   },
   "x-shopiyz-native-limits": {

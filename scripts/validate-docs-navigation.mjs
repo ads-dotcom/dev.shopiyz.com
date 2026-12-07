@@ -8,6 +8,7 @@ const landing = read("public/index.html");
 const admin = read("public/admin.html");
 const storefront = read("public/storefront.html");
 const openapi = read("public/openapi/index.html");
+const theme = read("public/theme.html");
 const redirects = read("public/_redirects");
 
 const checks = [
@@ -15,6 +16,10 @@ const checks = [
   [landing.includes('href="/admin"') && landing.includes('href="/storefront"'), "Ana sayfadaki API seçim bağlantıları eksik"],
   [admin.includes('class="active" href="/admin"') && !admin.includes("unversioned</span>"), "Admin URL veya versiyonsuz etiketi düzeltilemedi"],
   [admin.includes('<li>\n              <a class="nav-link active" href="#overview"') && admin.includes('id !== "overview"'), "Admin Overview alt menüsü varsayılan kapalı değil"],
+  [[landing, admin, storefront, openapi].every((page) => page.includes('href="/theme"')), "Tema API ana navigasyonda bulunamadı"],
+  [theme.includes('aria-current="page" href="/theme"') && theme.includes('Online Mağaza → Tema V2'), "Tema yönetimi bağlantısı ve etkin sekme eksik"],
+  [theme.includes('href="/admin#online-store-storefront-themes-resource"') && admin.includes('"id":"online-store-storefront-themes-resource"'), "Admin tema referansı bulunamadı"],
+  [theme.includes('href="https://superadmin.shopiyz.com/api/studio/v1/openapi.json"'), "Canlı Studio OpenAPI bağlantısı eksik"],
   [storefront.includes('href="/openapi">OpenAPI</a>'), "Storefront OpenAPI bağlantısı merkez sayfaya gitmiyor"],
   [openapi.includes("shopiyz-api.yaml") && openapi.includes("shopiyz-storefront-api.yaml"), "OpenAPI merkezinde iki sözleşme birlikte sunulmuyor"],
   [openapi.includes('shopiyz-account-v2.json') && openapi.includes('shopiyz-studio-api.json') && openapi.includes('href="/postman/shopiyz-api.postman_collection.json"') && fs.existsSync(path.join(root, 'public/postman/shopiyz-api.postman_collection.json')), 'Account v2, Studio veya indirilebilir Postman sözleşmesi merkezde eksik'],
